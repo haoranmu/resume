@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>牟皓然 - 简历</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: #f0f2f5;
+            color: #2d3748;
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            background: #1a1a2e;
+            color: #e2e8f0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+
+        body.dark-mode .container {
+            background: #16213e;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        body.dark-mode .theme-toggle {
+            background: #2d3748;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 48px 60px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .name {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+
+        .job-target {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            backdrop-filter: blur(4px);
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .contact-item svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            transition: all 0.3s;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .social-link svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 48px 60px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+        .section:nth-child(5) { animation-delay: 0.5s; }
+        .section:nth-child(6) { animation-delay: 0.6s; }
+        .section:nth-child(7) { animation-delay: 0.7s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            position: relative;
+        }
+
+        body.dark-mode .section-title {
+            border-bottom-color: #2d3748;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        /* Advantages */
+        .advantage-list {
+            list-style: none;
+        }
+
+        .advantage-list li {
+            padding: 10px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 14px;
+        }
+
+        .advantage-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 18px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        /* Portfolio Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .portfolio-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(102, 126, 234, 0.15);
+            border-color: #667eea;
+        }
+
+        .portfolio-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .portfolio-card:hover::before {
+            opacity: 1;
+        }
+
+        body.dark-mode .portfolio-card {
+            background: #1a2332;
+            border-color: #2d3748;
+        }
+
+        body.dark-mode .portfolio-card:hover {
+            box-shadow: 0 12px 24px rgba(102, 126, 234, 0.2);
+        }
+
+        .portfolio-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .portfolio-card-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 6px;
+        }
+
+        body.dark-mode .portfolio-card-title {
+            color: #e2e8f0;
+        }
+
+        .portfolio-card-desc {
+            font-size: 13px;
+            color: #718096;
+            line-height: 1.5;
+        }
+
+        .portfolio-card-tag {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: linear-gradient(135deg, #f0f0ff, #f5f0ff);
+            color: #5a4fcf;
+            font-weight: 500;
+        }
+
+        body.dark-mode .portfolio-card-tag {
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        .portfolio-link-icon {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 20px;
+            height: 20px;
+            opacity: 0.4;
+            transition: opacity 0.3s;
+        }
+
+        .portfolio-card:hover .portfolio-link-icon {
+            opacity: 0.8;
+        }
+
+        /* Experience */
+        .experience-item {
+            margin-bottom: 32px;
+            padding-left: 24px;
+            border-left: 2px solid #e2e8f0;
+            position: relative;
+        }
+
+        body.dark-mode .experience-item {
+            border-left-color: #2d3748;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 2px #667eea;
+        }
+
+        body.dark-mode .experience-item::before {
+            border-color: #16213e;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .exp-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a202c;
+        }
+
+        body.dark-mode .exp-title {
+            color: #e2e8f0;
+        }
+
+        .exp-date {
+            font-size: 13px;
+            color: #718096;
+            background: #f7fafc;
+            padding: 2px 10px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+
+        body.dark-mode .exp-date {
+            background: #1a2332;
+        }
+
+        .exp-desc {
+            font-size: 13px;
+            color: #718096;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .exp-category {
+            font-size: 15px;
+            font-weight: 600;
+            color: #4a5568;
+            margin: 16px 0 8px;
+        }
+
+        body.dark-mode .exp-category {
+            color: #a0aec0;
+        }
+
+        .exp-detail {
+            font-size: 14px;
+            color: #4a5568;
+            margin-bottom: 8px;
+            line-height: 1.7;
+        }
+
+        body.dark-mode .exp-detail {
+            color: #a0aec0;
+        }
+
+        .exp-detail strong {
+            color: #2d3748;
+        }
+
+        body.dark-mode .exp-detail strong {
+            color: #e2e8f0;
+        }
+
+        .highlight-list {
+            list-style: none;
+            margin: 8px 0;
+        }
+
+        .highlight-list li {
+            padding: 4px 0 4px 16px;
+            position: relative;
+            font-size: 13px;
+            color: #4a5568;
+        }
+
+        body.dark-mode .highlight-list li {
+            color: #a0aec0;
+        }
+
+        .highlight-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+
+        .achievement {
+            background: #f7fafc;
+            border-left: 3px solid #667eea;
+            padding: 10px 16px;
+            margin: 8px 0;
+            border-radius: 0 6px 6px 0;
+            font-size: 13px;
+            color: #4a5568;
+        }
+
+        body.dark-mode .achievement {
+            background: #1a2332;
+            color: #a0aec0;
+        }
+
+        .achievement strong {
+            color: #667eea;
+        }
+
+        /* Education */
+        .edu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #f0f0f0;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        body.dark-mode .edu-item {
+            border-bottom-color: #2d3748;
+        }
+
+        .edu-item:last-child {
+            border-bottom: none;
+        }
+
+        .edu-info {
+            flex: 1;
+        }
+
+        .edu-school {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a202c;
+        }
+
+        body.dark-mode .edu-school {
+            color: #e2e8f0;
+        }
+
+        .edu-major {
+            font-size: 13px;
+            color: #718096;
+            margin-top: 2px;
+        }
+
+        .edu-date {
+            font-size: 13px;
+            color: #718096;
+        }
+
+        /* Skills Tags */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #f0f0ff, #f5f0ff);
+            color: #5a4fcf;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid #e0d8f5;
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.2);
+        }
+
+        body.dark-mode .skill-tag {
+            background: rgba(102, 126, 234, 0.15);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        /* Honors */
+        .honor-list {
+            list-style: none;
+        }
+
+        .honor-list li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            font-size: 14px;
+            color: #4a5568;
+        }
+
+        body.dark-mode .honor-list li {
+            color: #a0aec0;
+        }
+
+        .honor-list li::before {
+            content: '🏆';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            font-size: 14px;
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-2px);
+        }
+
+        .back-to-top svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                margin: 16px;
+                border-radius: 12px;
+            }
+
+            .header {
+                padding: 32px 24px;
+            }
+
+            .main-content {
+                padding: 32px 24px;
+            }
+
+            .name {
+                font-size: 28px;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .social-links {
+                flex-wrap: wrap;
+            }
+
+            .exp-header {
+                flex-direction: column;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+            .container {
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .theme-toggle, .back-to-top {
+                display: none;
+            }
+            .section {
+                opacity: 1;
+                transform: none;
+                animation: none;
+            }
+            .portfolio-card {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()" title="切换暗色/亮色模式">🌙</button>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+    </button>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1 class="name">牟皓然</h1>
+                <p class="subtitle">女 · 27岁 · 4年工作经验</p>
+                <div class="job-target">求职意向：商业分析 / 人力资源分析</div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        156-0221-3886
+                    </div>
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        haoranmu627@foxmail.com
+                    </div>
+                </div>
+                <!-- Social Links - 可替换为你自己的链接 -->
+                <div class="social-links">
+                    <a href="https://linkedin.com/in/your-profile" target="_blank" class="social-link">
+                        <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                        LinkedIn
+                    </a>
+                    <a href="https://github.com/your-username" target="_blank" class="social-link">
+                        <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                        GitHub
+                    </a>
+                    <a href="#portfolio" class="social-link">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
+                        作品集
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Personal Advantages -->
+            <div class="section">
+                <h2 class="section-title">个人优势</h2>
+                <ul class="advantage-list">
+                    <li><strong>数据分析 & 报告呈现：</strong>高度数据敏感性，熟练使用 Excel、Python、SQL、R 进行数据建模与分析，擅长制作分析报告</li>
+                    <li><strong>跨团队工作 & 沟通能力：</strong>曾负责过多个战略课题研究及人才发展项目，擅长跨团队沟通与合作</li>
+                </ul>
+            </div>
+
+            <!-- Skills -->
+            <div class="section">
+                <h2 class="section-title">核心技能</h2>
+                <div class="skills-grid">
+                    <span class="skill-tag">Excel</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">R</span>
+                    <span class="skill-tag">数据建模</span>
+                    <span class="skill-tag">因子分析</span>
+                    <span class="skill-tag">结构方程模型</span>
+                    <span class="skill-tag">文本挖掘</span>
+                    <span class="skill-tag">数据可视化</span>
+                    <span class="skill-tag">项目管理</span>
+                    <span class="skill-tag">课程设计</span>
+                </div>
+            </div>
+
+            <!-- Portfolio / Projects -->
+            <div class="section" id="portfolio">
+                <h2 class="section-title">项目作品集</h2>
+                <p style="font-size:13px; color:#718096; margin-bottom:16px;">点击卡片可跳转至作品详情（请替换为你自己的链接）</p>
+                <div class="portfolio-grid">
+                    <!-- 作品卡片 1 -->
+                    <a href="https://your-link.com/project1" target="_blank" class="portfolio-card">
+                        <svg class="portfolio-link-icon" viewBox="0 0 24 24" fill="#718096"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        <div class="portfolio-icon" style="background:linear-gradient(135deg,#e0e7ff,#c7d2fe);">📊</div>
+                        <div class="portfolio-card-title">员工活力与领导力诊断模型</div>
+                        <div class="portfolio-card-desc">基于 2万+ 样本的因子分析与结构方程建模，构建双维度诊断体系</div>
+                        <span class="portfolio-card-tag">数据分析 · Python</span>
+                    </a>
+                    <!-- 作品卡片 2 -->
+                    <a href="https://your-link.com/project2" target="_blank" class="portfolio-card">
+                        <svg class="portfolio-link-icon" viewBox="0 0 24 24" fill="#718096"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        <div class="portfolio-icon" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8);">🎯</div>
+                        <div class="portfolio-card-title">人才保留三维分析模型</div>
+                        <div class="portfolio-card-desc">整合系统数据、问卷、深度访谈的三维分析框架，识别高离职风险群体</div>
+                        <span class="portfolio-card-tag">研究报告 · 建模</span>
+                    </a>
+                    <!-- 作品卡片 3 -->
+                    <a href="https://your-link.com/project3" target="_blank" class="portfolio-card">
+                        <svg class="portfolio-link-icon" viewBox="0 0 24 24" fill="#718096"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        <div class="portfolio-icon" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);">🖥️</div>
+                        <div class="portfolio-card-title">项目总绩效驾驶舱</div>
+                        <div class="portfolio-card-desc">数字化管控系统设计，实现 3000+ 人才关键指标实时监控，数据处理提效 20x</div>
+                        <span class="portfolio-card-tag">产品设计 · 数字化</span>
+                    </a>
+                    <!-- 作品卡片 4 -->
+                    <a href="https://your-link.com/project4" target="_blank" class="portfolio-card">
+                        <svg class="portfolio-link-icon" viewBox="0 0 24 24" fill="#718096"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        <div class="portfolio-icon" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">📝</div>
+                        <div class="portfolio-card-title">区域绩效制度评估模型</div>
+                        <div class="portfolio-card-desc">运用文本挖掘技术分析 60+ 区域绩效制度，建立完备性/科学性/公平性评估框架</div>
+                        <span class="portfolio-card-tag">NLP · 文本挖掘</span>
+                    </a>
+                    <!-- 作品卡片 5 -->
+                    <a href="https://your-link.com/project5" target="_blank" class="portfolio-card">
+                        <svg class="portfolio-link-icon" viewBox="0 0 24 24" fill="#718096"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        <div class="portfolio-icon" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);">🎓</div>
+                        <div class="portfolio-card-title">领导力系列课程设计</div>
+                        <div class="portfolio-card-desc">《创新领导力》《变革领导力》等课程的完整设计开发，包含创新培训形式探索</div>
+                        <span class="portfolio-card-tag">课程设计 · 培训</span>
+                    </a>
+                    <!-- 作品卡片 6 - 可以放 GitHub 仓库 -->
+                    <a href="https://github.com/your-username/data-analysis" target="_blank" class="portfolio-card">
+                        <svg class="portfolio-link-icon" viewBox="0 0 24 24" fill="#718096"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        <div class="portfolio-icon" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd);">💻</div>
+                        <div class="portfolio-card-title">数据分析项目合集</div>
+                        <div class="portfolio-card-desc">GitHub 上的数据分析实战项目，包含 Python/R/SQL 代码与可视化作品</div>
+                        <span class="portfolio-card-tag">GitHub · 开源</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Work Experience -->
+            <div class="section">
+                <h2 class="section-title">工作经历</h2>
+
+                <!-- Job 1 -->
+                <div class="experience-item">
+                    <div class="exp-header">
+                        <div class="exp-title">碧桂园 · 人力资源管理中心 · 高级人才管理主管</div>
+                        <span class="exp-date">2022/04 - 2023/08</span>
+                    </div>
+                    <p class="exp-desc">COE团队核心成员，主责关键人才梯队的管理与发展、企业战略管理课题研究</p>
+
+                    <div class="exp-category">1. 战略课题研究</div>
+                    <p class="exp-detail">主责完成 <strong>10+ 个课题研究</strong>，涉及员工活力、组织领导力、人才保留、组织诊断、流程治理等人力核心议题</p>
+
+                    <p class="exp-detail"><strong>▪ 员工活力 & 组织领导力诊断（组织效能提升项目）</strong></p>
+                    <p class="exp-detail">多次主责碧桂园员工活力与领导力调研，完成 2万+ 样本的数据清洗、建模（因子分析、结构方程模型）及可视化分析，识别关键驱动因子。构建"活力-领导力"双维度诊断模型。</p>
+                    <div class="achievement">① 直接支持 2021-2023 年区域合并方案；管理措施落地后关键岗位员工<strong>主动离职率下降 10%</strong></div>
+                    <div class="achievement">② 评估指标纳入集团评估下属单位管理水平/健康度的标准指标；成功用于 <strong>10+ 子公司</strong>的组织诊断</div>
+
+                    <p class="exp-detail"><strong>▪ 离职员工分析（人才保留项目）</strong></p>
+                    <p class="exp-detail">构建包含系统数据（25392条）、问卷（N=917）、深度访谈（65人）的三维分析模型。通过绩优人员离职因子分析，得出企业三维价值管理策略。</p>
+                    <div class="achievement">① 关键岗位三维价值组合策略落地后，项目负责人关键岗位<strong>主动离职率同比下降 20%</strong></div>
+                    <div class="achievement">② 活力-人才保留四宫格：识别高离职倾向条线，调整策略后对应人员<strong>主动离职率下降 50%</strong></div>
+
+                    <p class="exp-detail"><strong>▪ 员工价值模型研究（人才估值工具）</strong></p>
+                    <p class="exp-detail">主导员工价值模型的理论构建与研究，基于福格行为模型与动态能力理论搭建企业价值模型（含企业评价、社会评价、社会评价系数三维度）及个体估值模型。应用于公司人才盘点，为晋升与培训提供理论支持。</p>
+
+                    <div class="exp-category">2. 关键人才梯队管理</div>
+                    <p class="exp-detail">推动全国项目总经理梯队（<strong>3000+ 人</strong>）全周期管理工作</p>
+                    <ul class="highlight-list">
+                        <li>主导完成"项目总绩效驾驶舱"设计与开发上线，数据处理时间由 <strong>20小时缩短至1小时</strong></li>
+                        <li>结合 10+ 条线制度及优秀区域管理经验，赋能区域HR科学设置绩效目标</li>
+                        <li>采用文本挖掘技术分析评估 60+ 区域绩效制度，建立制度评估模型</li>
+                        <li>完成《年度项目第一负责人管理总结报告》，纳入《碧桂园集团年度人才管理白皮书》</li>
+                    </ul>
+                </div>
+
+                <!-- Job 2 -->
+                <div class="experience-item">
+                    <div class="exp-header">
+                        <div class="exp-title">碧桂园 · 人力资源管理中心 · 高级人才管理专员</div>
+                        <span class="exp-date">2020/07 - 2022/04</span>
+                    </div>
+                    <p class="exp-desc">"育英"团队核心成员，主责核心关键人才梯队培养</p>
+
+                    <div class="exp-category">1. 【区域总裁】核心梯队培养</div>
+                    <p class="exp-detail">主责完成预备区域总裁培养项目"高管领教班"的策划与组织实施，累计输出 <strong>120+ 位</strong>预备区域总裁</p>
+                    <ul class="highlight-list">
+                        <li>与清华大学经济管理学院合作，课程平均满意度 <strong>98+ 分</strong></li>
+                        <li>沉淀 100+ 份交流手册，推动优秀管理经验的跨单位复制</li>
+                        <li>产出 120 门精品课程，吸引 <strong>10w+ 人次</strong>参与线上学习</li>
+                    </ul>
+
+                    <div class="exp-category">2. "项目总经理"核心梯队培养</div>
+                    <p class="exp-detail">主责完成 13 期培训班的策划实施，累计培育 <strong>740+ 位</strong>达承责标准的项目总经理。培训满意度由 95/100 提升至 <strong>97.5/100</strong></p>
+
+                    <div class="exp-category">3. 培训策划与课程设计</div>
+                    <ul class="highlight-list">
+                        <li>策划首个"声音型"培训项目，将 10 本管理经典转化为音频知识胶囊，实现 <strong>70% 完听率</strong></li>
+                        <li>策划首个"寻宝类"培训项目，将企业经营理念通过闯关游戏+寻宝的形式传递</li>
+                        <li>主责完成《创新领导力》、《变革领导力》等多门领导力课程设计与开发</li>
+                    </ul>
+
+                    <div class="exp-category">4. 活动主持</div>
+                    <p class="exp-detail">多次负责集团层面线上/线下活动主持，如 2021 年超级"碧业生"秋招宣讲会（4场，单场 <strong>60w+ 在线人数</strong>），"总裁面对面"，工程师文化季等大型活动</p>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="section">
+                <h2 class="section-title">教育经历</h2>
+                <div class="edu-item">
+                    <div class="edu-info">
+                        <div class="edu-school">香港城市大学</div>
+                        <div class="edu-major">商业及数据分析 / 硕士（全日制，一等学位荣誉毕业）</div>
+                    </div>
+                    <span class="edu-date">2024/09 - 2025/10</span>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-info">
+                        <div class="edu-school">华南理工大学</div>
+                        <div class="edu-major">工商管理专业 / 学士</div>
+                    </div>
+                    <span class="edu-date">2016/09 - 2020/07</span>
+                </div>
+            </div>
+
+            <!-- Honors -->
+            <div class="section">
+                <h2 class="section-title">所获荣誉</h2>
+                <ul class="honor-list">
+                    <li>2023年半年度人力系统优秀员工（绩效S）</li>
+                    <li>2020届超级"碧业生"集训优秀学员（3次）</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const btn = document.querySelector('.theme-toggle');
+            btn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        }
+
+        // Restore theme preference
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.querySelector('.theme-toggle').textContent = '☀️';
+        }
+
+        // Back to Top Button
+        const backToTop = document.querySelector('.back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+    </script>
+</body>
+</html>
